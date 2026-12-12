@@ -1,0 +1,17 @@
+[project]
+name = "action-camera-hub"
+version = "0.6.4"
+description = "Browser dashboard for preview, recording, and media import across GoPro cameras"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+
+[project.optional-dependencies]
+real = ["open-gopro==0.22.0"]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.urls]
+Repository = "https://github.com/OMUCAI/action-camera-hub"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

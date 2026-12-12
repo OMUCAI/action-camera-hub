@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Action Camera Hub</title>
+    <link rel="stylesheet" href="/static/style.css?v=73" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◉</span>
+          <h1>Action Camera Hub</h1>
+          <span id="mode">Connecting</span>
+        </div>
+        <div class="header-tools">
+          <div class="connection-summary" aria-label="Camera connection status">
+            <span class="status-dot"></span><span id="online">—</span>
+            <span class="summary-divider"></span>
+            <span id="recording">—</span><span>recording</span>
+          </div>
+          <details id="auth-menu" class="auth-menu">
+            <summary>Connection</summary>
+            <form id="auth">
+              <label for="token">Dashboard access token</label>
+              <div><input id="token" type="password" autocomplete="off" placeholder="Paste access token"><button>Connect</button></div>
+            </form>
+          </details>
+        </div>
+      </header>
+      <nav aria-label="Workspace">
+        <button id="control-tab" aria-pressed="true">Cameras</button>
+        <button id="live-tab" aria-pressed="false">Live View</button>
+        <button id="experiments-tab" aria-pressed="false">Experiments</button>
+        <button id="settings-tab" aria-pressed="false">Settings</button>
+        <button id="media-tab" aria-pressed="false">Media</button>
+      </nav>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div id="camera-workspace" data-view="control">
+        <section id="power-toolbar" class="toolbar preview-toolbar" hidden>
+          <div class="compact-status"><span class="eyebrow">POWER</span><p id="power-summary"></p></div>
+          <div class="toolbar-actions">
+            <button id="wake">Wake all</button>
+            <button id="sleep">Sleep all</button>
+            <details id="power-history">
+            <summary>Power history</summary>
+              <div id="power-events"></div>
+            </details>
+          </div>
+          <div id="power-results" role="status"></div>
+        </section>
+        <section
+          id="preview-toolbar"
+          class="toolbar preview-toolbar"
+          aria-label="Live previews"
+        >
+          <div class="compact-status">
+            <span class="eyebrow control-only">LIVE VIEW</span>
+            <h2 class="live-only">Live View</h2>
+            <p id="preview-summary" role="status">Connect to view camera previews.</p>
+          </div>
+          <div id="preview-actions" class="toolbar-actions preview-actions">
+            <button id="preview-start" disabled>Start previews</button>
+            <button id="preview-stop" disabled>Stop previews</button>
+          </div>
+        </section>
+        <section class="toolbar capture-toolbar control-only">
+          <h2>Camera views</h2>
+          <div class="toolbar-actions">
+            <button id="start" class="primary" disabled>Record all</button
+            ><button id="stop" disabled>Stop all recordings</button>
+          </div>
+        </section>
+        <section id="cameras" class="cameras" aria-label="Camera views"></section>
+        <details class="activity command-results control-only">
+          <summary>Last command results</summary>
+          <pre id="results">No commands sent.</pre>
+        </details>
+      </div>
+      <section id="experiments-panel" hidden>
+        <div class="toolbar">
+          <h2>Experiment sessions</h2>
+          <button id="session-new">New session</button>
+        </div>
+        <p id="experiment-status" class="warning" role="status"></p>
+        <div class="experiment-layout">
+          <div id="session-list" aria-label="Session history"></div>
+          <div>
+            <form id="session-form" class="activity">
+              <h2>New session</h2>
+              <label>Experiment name<input id="experiment-name" required maxlength="120" placeholder="Grasp trial 01"></label>
+              <label>External run ID (optional)<input id="experiment-run" maxlength="128" placeholder="robot-run-001"></label>
+              <label>Notes (optional)<textarea id="experiment-notes" rows="3" maxlength="2000"></textarea></label>
+              <fieldset><legend>Cameras</legend><div id="experiment-targets"></div></fieldset>
+              <button id="session-create">Create session</button>
+            </form>
+            <section id="session-detail" class="activity" hidden></section>
+          </div>
+        </div>
+      </section>
+      <section id="settings-panel" hidden>
+        <div class="toolbar">
+          <h2>Camera settings</h2>
+          <button id="settings-refresh">Refresh</button>
+        </div>
+        <p role="status" id="settings-status"></p>
+        <div id="settings-targets"></div>
+        <div class="activity settings-editor">
+          <div class="toolbar">
+            <h2>Video</h2>
+            <div class="toolbar-actions">
+              <button id="mode-pro">Switch to Pro</button>
+              <button id="mode-easy">Switch to Easy</button>
+            </div>
+          </div>
+          <div class="preset-bar toolbar-actions">
+            <select id="presets" aria-label="Saved presets"><option value="">Saved presets</option></select>
+            <button id="preset-load" disabled>Load edits</button>
+            <button id="preset-delete" disabled>Delete preset</button>
+          </div>
+          <p id="settings-hint"></p>
+          <div class="setting-grid" id="video-fields"></div>
+          <h3>Exposure</h3>
+          <div class="setting-grid" id="exposure-fields"></div>
+          <form id="preset-form" class="toolbar-actions">
+            <input id="preset-name" maxlength="64" required placeholder="Preset name" aria-label="Preset name">
+            <button id="preset-save" disabled>Save edits as preset</button>
+          </form>
+          <p id="preset-status" role="status"></p>
+          <div class="toolbar settings-footer">
+            <small id="settings-count"></small>
+            <div class="toolbar-actions">
+              <button id="settings-clear">Reset edits</button>
+              <button id="settings-apply" disabled>Apply settings</button>
+            </div>
+          </div>
+        </div>
+        <div id="settings-results" role="status"></div>
+      </section>
+      <section id="media-panel" hidden>
+        <div class="toolbar">
+          <h2>Media library</h2>
+          <small id="storage"></small>
+        </div>
+        <div class="toolbar media-tools">
+          <div class="switch">
+            <button id="sd" aria-pressed="true">SD cards</button
+            ><button id="local" aria-pressed="false">Local files</button>
+          </div>
+          <div class="toolbar-actions">
+            <select id="filter" aria-label="Filter cameras">
+              <option value="">All cameras</option>
+            </select>
+            <button id="rescan">Refresh</button>
+          </div>
+        </div>
+        <p class="warning" role="alert" id="media-error"></p>
+        <div id="selection" class="toolbar">
+          <label
+            ><input type="checkbox" id="select-all" />
+            <span id="count">Select all</span></label
+          >
+          <button id="download" disabled>Download selected</button>
+        </div>
+        <div id="files"></div>
+        <section class="activity" id="transfers" hidden>
+          <h2>Downloads</h2>
+          <div id="jobs"></div>
+        </section>
+      </section>
+      <dialog id="viewer">
+        <div class="toolbar">
+          <h2 id="playing"></h2>
+          <button id="close-player">Close</button>
+        </div>
+        <div id="screen"></div>
+        <p class="warning" id="play-error"></p>
+        <a id="original" download>Save original to this device</a>
+      </dialog>
+      <footer>
+        v0.6.4 · Check camera status directly if a camera disconnects.
+      </footer>
+    </main>
+    <script src="/static/vendor/hls.light.min.js"></script>
+    <script type="module" src="/static/app.js?v=73"></script>
+  </body>
+</html>

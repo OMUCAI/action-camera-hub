@@ -1,0 +1,9 @@
+{
+  "mode": "simulation",
+  "poll_seconds": 3,
+  "cameras": [
+    {"id": "wall-left", "name": "Wall Left"},
+    {"id": "wall-right", "name": "Wall Right"},
+    {"id": "mobile", "name": "Mobile"}
+  ]
+}
