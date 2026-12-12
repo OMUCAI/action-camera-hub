@@ -1,0 +1,9 @@
+{
+  "mode": "cohn",
+  "poll_seconds": 5,
+  "cameras": [
+    {"id": "cam-01", "name": "Camera 1", "target": "1234", "preview_port": 8554},
+    {"id": "cam-02", "name": "Camera 2", "target": "5678", "preview_port": 8555},
+    {"id": "cam-03", "name": "Camera 3", "target": "9012", "preview_port": 8556}
+  ]
+}
