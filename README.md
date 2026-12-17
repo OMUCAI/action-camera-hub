@@ -12,11 +12,11 @@ cd action-camera-hub
 CAMERA_HUB_CONFIG=config/demo.json uv run --locked uvicorn camera_hub.app:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-Open [the dashboard](http://127.0.0.1:8000/). Simulation provides sample cameras for trying recording controls and the media library. Install FFmpeg with libx264 to play the generated sample clips.
+Open [the dashboard](http://127.0.0.1:8000/). Simulation provides sample cameras for trying recording controls and the media library. To generate sample clips, [install FFmpeg](docs/lab-bringup.md#install-ffmpeg) on the host.
 
 ## Connect real cameras
 
-Follow the [hardware setup guide](docs/lab-bringup.md) to provision the cameras, create `config/local.json`, and set a dashboard token. Run the following command on the host with FFmpeg installed.
+Follow the [hardware setup guide](docs/lab-bringup.md) to install FFmpeg, set up the camera registry and credentials, and create a dashboard token. Start the dashboard from the project directory.
 
 ```sh
 uv run --locked --extra real uvicorn camera_hub.app:create_app --factory --host 127.0.0.1 --port 8000

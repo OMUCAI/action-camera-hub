@@ -1,6 +1,16 @@
 # Hardware setup
 
-Use an Ubuntu host with `uv`, FFmpeg, and network access to the GoPro HERO12 Black cameras. Provisioning requires a Bluetooth Low Energy (BLE) adapter near the cameras. The host can use Ethernet if it can reach the camera network and the network permits connections between clients.
+Use an Ubuntu host with `uv` and network access to the GoPro HERO12 Black cameras. Provisioning requires a Bluetooth Low Energy (BLE) adapter near the cameras. The host can use Ethernet if it can reach the camera network and the network permits connections between clients.
+
+## Install FFmpeg
+
+Install FFmpeg on the Ubuntu host that runs the dashboard. Live preview uses it to prepare streams for the browser, and simulation uses its `libx264` encoder to generate sample clips.
+
+```sh
+sudo apt update
+sudo apt install ffmpeg
+ffmpeg -version
+```
 
 ## Register and provision the cameras
 
@@ -25,6 +35,20 @@ Repeat for each camera ID in the registry. To test live video transport while th
 ```sh
 uv run --locked --extra real python -m camera_hub.probe all --preview
 ```
+
+## Move an existing setup to another host
+
+Copy `config/local.json` and each camera's `state/<camera-id>/cohn.json` from the old host over SSH. Keep the same camera IDs and place the credential files under the directory selected by `CAMERA_HUB_STATE` if you use a custom state directory.
+
+With the dashboard stopped, check the connection from the new host.
+
+```sh
+uv run --locked --extra real python -m camera_hub.probe all
+```
+
+For custom paths, pass the dashboard's registry and state directory with `--config` and `--state`. Each reachable camera reports `"ok": true`.
+
+**Awake · Wi-Fi offline** indicates an awake Bluetooth signal while the dashboard has no COHN connection to the camera. If the probe reports a missing credential database, check the file path and permissions. If the credentials are present, check that the new host can reach the camera network and that the camera's IP address is current.
 
 ## Create a dashboard token
 
